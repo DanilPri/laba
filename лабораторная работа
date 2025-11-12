@@ -1,0 +1,262 @@
+using System;
+using System.Diagnostics;
+using System.Diagnostics.Metrics;
+
+namespace laba_alg3
+{
+    internal class Program
+    {
+        static void guess()
+        {
+            Console.Clear();
+            bool flag3 = true;
+            while (flag3)
+            {
+                const double PI = Math.PI;
+                const double E = Math.E;
+                Console.Write("Введите a:");
+                double a = check();
+                Console.Clear();
+                Console.Write("Введите b:");
+                double b = check();
+                if (Math.Cos(a) <= 0 || Math.Sin(a) <= -b || b! <= -1)
+                {
+                    Console.Clear();
+                    Console.WriteLine("Цифры не попали в ОДЗ, попробуйте ещё раз");
+                }
+                else
+                {
+                    flag3 = false;
+                    game(a, b);
+                }
+            }
+            Console.ReadKey();
+            Console.Clear();
+        }
+        static void author()
+        {
+            Console.Clear();
+            Console.WriteLine("Присяжнюк Даниил Сергеевич 6103");
+            Console.ReadKey();
+            Console.Clear();
+        }
+        static double check()
+        {
+            double res;
+            while (!double.TryParse(Console.ReadLine(), out res))
+            {
+                Console.Clear();
+                Console.WriteLine("Ошибка ввода, попробуйте ещё раз");
+            }
+            return res;
+        }
+        static int check1()
+        {
+            int res1;
+            while (!int.TryParse(Console.ReadLine(), out res1) || res1 <= 0)
+            {
+                Console.Clear();
+                Console.WriteLine("Ошибка ввода, попробуйте ещё раз");
+            }
+            return res1;
+        }
+        static double function(double a, double b)
+        {
+            return Math.Round(Math.Log(Math.Sqrt(b + Math.Sin(a)) / Math.Pow(Math.Cos(a), 3), b), 2);
+        }
+        static void game(double a, double b)
+        {
+            int count = 0;
+            Console.Clear();
+            double f = function(a, b);
+            while (count < 3)
+            {
+                Console.WriteLine("Введите ответ");
+                double f1 = check();
+                if (f == f1)
+                {
+                    Console.Clear();
+                    Console.WriteLine("Вы победили!");
+                    count = 3;
+                }
+                else
+                {
+                    count++;
+                    Console.Clear();
+                    Console.WriteLine($"Ошибка, попыток осталось:{3 - count} ");
+                    if (count == 3)
+                    {
+                        Console.WriteLine("Правильный ответ:" + f);
+                    }
+                }
+            }
+        }
+        static bool exit(bool flag1)
+        {
+            Console.Clear();
+            Console.WriteLine("Вы действительно хотите выйти из программы?");
+            Console.WriteLine("Если да, то нажмите д");
+            Console.WriteLine("Если нет, то нажмите н");
+            bool flag2 = true;
+            while (flag2)
+            {
+                string exit = Console.ReadLine();
+                if (exit != "д" && exit != "н")
+                {
+                    Console.Clear();
+                    Console.WriteLine("Ошибка ввода, попробуйте ещё раз");
+                }
+                else
+                {
+                    flag2 = false;
+                }
+
+                switch (exit)
+                {
+                    case "д":
+                        flag1 = false;
+                        break;
+                    case "н":
+                        Console.Clear();
+                        break;
+                }
+            }
+            return flag1;
+        }
+        static int[] input()
+        {
+            Console.WriteLine("Введите длину массива");
+            int[] arr = new int[check1()];
+            return arr;
+        }
+        static int[] creature(int[] arr, int n)
+        {
+            Random rnd = new Random();
+            for ( int i = 0; i < n; i++)
+            {
+                arr[i] = rnd.Next(-10, 10);
+            }
+            return arr;
+        }
+        static int[] clone(int[] arr)
+        {
+            int[] arr1 = new int[arr.Length];
+            for ( int i = 0; i < arr.Length; i++)
+            {
+                arr1[i] = arr[i];
+            }
+            return arr1;
+        }
+        static void output(int[] arr)
+        {
+            if(arr.Length > 10)
+            {
+                Console.Write("Длина массива больше 10, вывести массив не получится");
+            }
+            else
+            {
+                for (int i = 0;i < arr.Length; i++)
+                {
+                    Console.Write(arr[i] + " ");
+                }
+            }
+        }
+        static void metod1(int[] arr)
+        {
+            for (int step = arr.Length / 2; step > 0; step /= 2)
+            {
+                for (int j = step; j < arr.Length; j++)
+                {
+                    for (int i = j - step; i >= 0 && arr[i] > arr[i + step]; i -= step)
+                    {
+                        int x;
+                        x = arr[i];
+                        arr[i] = arr[i + step];
+                        arr[i + step] = x;
+                    }
+                }
+            }
+        }
+        static void metod2(int[] arr1)
+        {
+            for (int i = 0; i < arr1.Length; i++)
+            {
+                int min = arr1[i];
+                for (int j = 0; j < arr1.Length; j++)
+                {
+                    if (arr1[j] > min)
+                    {
+                        int x;
+                        x = arr1[i];
+                        arr1[i] = arr1[j];
+                        arr1[j] = x;
+                    }
+                }
+            }
+        }
+
+
+        static void Main(string[] args)
+        {
+            bool flag1 = true;
+            while (flag1)
+            {
+                Console.WriteLine("1. Отгадай ответ");
+                Console.WriteLine("2. Об авторе");
+                Console.WriteLine("3. Сортировка массивов");
+                Console.WriteLine("4. Выход");
+                string n = Console.ReadLine();
+                switch (n)
+                {
+                    case "1":
+                        guess();
+                        break;
+                    case "2":
+                        author();
+                        break;
+                    case "3":
+                        Console.Clear();
+                        int[] arr = input();
+                        creature(arr, arr.Length);
+                        int[] arr1 = clone(arr);
+                        output(arr);
+                        var stopwatch1 = Stopwatch.StartNew();
+                        metod1(arr);
+                        stopwatch1.Stop();
+                        var stopwatch2 = Stopwatch.StartNew();
+                        metod2(arr1);
+                        stopwatch2.Stop();
+                        if (arr.Length < 11)
+                        {
+                            Console.WriteLine();
+                            output(arr);
+                        }
+                        Console.WriteLine();
+                        Console.WriteLine($"Время сортировки Шелла: {stopwatch1.ElapsedMilliseconds} мс");
+                        Console.WriteLine($"Время сортировки выбором: {stopwatch2.ElapsedMilliseconds} мс");
+                        if (stopwatch1.ElapsedMilliseconds > stopwatch2.ElapsedMilliseconds)
+                        {
+                            Console.WriteLine($"Сортировка выбором быстрее на {stopwatch1.ElapsedMilliseconds - stopwatch2.ElapsedMilliseconds} мс");
+                        }
+                        else if (stopwatch2.ElapsedMilliseconds > stopwatch1.ElapsedMilliseconds)
+                        {
+                            Console.WriteLine($"Сортировка Шелла быстрее на {stopwatch2.ElapsedMilliseconds - stopwatch1.ElapsedMilliseconds} мс");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Время выполнения сортировок одинаково");
+                        }
+                        Console.ReadKey();
+                        Console.Clear();
+                        break;
+                    case "4":
+                        flag1 = exit(flag1);
+                        break;
+                    default:
+                        Console.Clear();
+                        break;
+                }
+            }
+        }
+    }
+}
